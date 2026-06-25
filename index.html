@@ -11,15 +11,13 @@
     
     <style>
         :root {
-            /* เปลี่ยนชุดสีเป็นโทนสีฟ้าแบบทันสมัย */
-            --primary-color: #0284c7;       /* สีฟ้าหลัก (Sky Blue) */
-            --primary-hover: #0369a1;       /* สีฟ้าเข้มตอนเอาเมาส์ชี้ */
-            --bg-color: #f0fdf4;            /* พื้นหลังภายนอกปรับเป็นฟ้าอมเขียวพาสเทลจางๆ หรือสีนุ่มนวล */
-            --bg-body: #f0f9ff;             /* สีพื้นหลังเว็บหลัก */
+            --primary-color: #0284c7;       
+            --primary-hover: #0369a1;       
+            --bg-body: #f0f9ff;             
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #475569;
-            --border-color: #bae6fd;        /* ขอบเส้นสีฟ้าอ่อน */
+            --border-color: #bae6fd;        
             --success-color: #0ea5e9;
         }
 
@@ -37,7 +35,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px; /* ลดลงเล็กน้อยเพื่อให้เหลือพื้นที่บนมือถือ */
         }
 
         .container {
@@ -50,9 +48,8 @@
             animation: fadeIn 0.5s ease-out;
         }
 
-        /* ส่วนหัวข้อแบนเนอร์แบบใส่รูปภาพพื้นหลังจางๆ */
+        /* ส่วนหัวข้อแบนเนอร์ */
         .header-banner {
-            /* ใส่รูปภาพพื้นหลังเกี่ยวกับ Technology/Network จาก Unsplash แบบแต่งสีฟ้าทับจางๆ */
             background: linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(3, 105, 161, 0.95) 100%), 
                         url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop');
             background-size: cover;
@@ -61,7 +58,6 @@
             padding: 35px 25px;
             text-align: center;
             position: relative;
-            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05);
         }
 
         .header-banner h1 {
@@ -82,7 +78,6 @@
             margin: 4px;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
 
         .info-badge i {
@@ -102,7 +97,7 @@
             display: block;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #0369a1; /* ปรับสีหัวข้อคำถามเป็นสีฟ้าเข้ม */
+            color: #0369a1; 
             font-size: 15px;
         }
 
@@ -128,7 +123,7 @@
             font-size: 15px;
             color: var(--text-main);
             transition: all 0.3s ease;
-            background-color: #f0f9ff; /* สีพื้นหลังกล่องกรอกข้อมูลเป็นฟ้าจางๆ */
+            background-color: #f0f9ff; 
         }
 
         input[type="text"]:focus {
@@ -136,10 +131,6 @@
             border-color: var(--primary-color);
             background-color: #fff;
             box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
-        }
-        
-        input[type="text"]:focus + i {
-            color: var(--primary-color);
         }
 
         button[type="submit"] {
@@ -164,134 +155,109 @@
         button[type="submit"]:hover {
             background-color: var(--primary-hover);
             transform: translateY(-1px);
-            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.3);
         }
 
         button[type="submit"]:disabled {
             background-color: var(--text-muted);
             cursor: not-allowed;
             transform: none;
-            box-shadow: none;
         }
 
-        /* --- Modal แจ้งเตือนสไตล์สีฟ้า --- */
+        /* --- Modal --- */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background-color: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; visibility: hidden;
             transition: all 0.3s ease;
         }
 
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
 
         .modal-box {
-            background-color: white;
-            width: 90%;
-            max-width: 480px;
-            border-radius: 20px;
-            padding: 35px;
-            text-align: center;
+            background-color: white; width: 90%; max-width: 480px;
+            border-radius: 20px; padding: 35px; text-align: center;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-            transform: scale(0.8);
-            transition: all 0.3s ease;
+            transform: scale(0.8); transition: all 0.3s ease;
         }
 
-        .modal-overlay.active .modal-box {
-            transform: scale(1);
-        }
+        .modal-overlay.active .modal-box { transform: scale(1); }
 
         .success-icon-wrapper {
-            width: 75px;
-            height: 75px;
-            background-color: rgba(2, 132, 199, 0.1);
-            color: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 38px;
-            margin: 0 auto 20px;
+            width: 75px; height: 75px; background-color: rgba(2, 132, 199, 0.1);
+            color: var(--primary-color); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 38px; margin: 0 auto 20px;
             animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .modal-box h2 {
-            font-size: 22px;
-            color: var(--text-main);
-            margin-bottom: 15px;
-        }
-
         .summary-card {
-            background-color: #f0f9ff;
-            border: 1px solid #e0f2fe;
-            border-radius: 12px;
-            padding: 18px;
-            text-align: left;
-            margin-bottom: 25px;
-            font-size: 14px;
+            background-color: #f0f9ff; border: 1px solid #e0f2fe;
+            border-radius: 12px; padding: 18px; text-align: left;
+            margin-bottom: 25px; font-size: 14px;
         }
 
-        .summary-item {
-            margin-bottom: 10px;
-            line-height: 1.5;
-            display: flex;
-        }
-
-        .summary-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .summary-label {
-            font-weight: 600;
-            color: #555;
-            width: 130px;
-            flex-shrink: 0;
-        }
-        
-        .summary-value {
-            color: var(--text-main);
-        }
+        .summary-item { margin-bottom: 10px; display: flex; }
+        .summary-item:last-child { margin-bottom: 0; }
+        .summary-label { font-weight: 600; color: #555; width: 110px; flex-shrink: 0; }
+        .summary-value { color: var(--text-main); }
 
         .btn-close {
-            width: 100%;
-            padding: 12px;
-            background-color: #0f172a;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
+            width: 100%; padding: 12px; background-color: #0f172a; color: white;
+            border: none; border-radius: 10px; font-size: 15px; font-weight: 500;
+            cursor: pointer; transition: all 0.2s;
         }
 
-        .btn-close:hover {
-            background-color: #1e293b;
-            transform: translateY(-1px);
+        /* 📱 ------------------------------------------------ */
+        /* ส่วนที่ปรับปรุง: แก้ไขให้แสดงผลสวยงามบนจอมือถือขนาดเล็ก */
+        /* --------------------------------------------------- */
+        @media (max-width: 480px) {
+            .header-banner {
+                padding: 25px 15px; /* ลด Padding บนล่าง */
+            }
+            
+            .header-banner h1 {
+                font-size: 17px; /* ลดขนาดฟอนต์หัวข้อลง */
+                margin-bottom: 8px;
+            }
+
+            .info-badge {
+                padding: 4px 10px; /* ลดขนาดกรอบ Badge ข้อความ */
+                font-size: 11px;    /* ลดขนาดตัวหนังสือใน Badge */
+                margin: 2px;
+                display: block;    /* บังคับให้การ์ดข้อความขึ้นบรรทัดใหม่สไตล์ลิสต์ */
+                text-align: left;
+            }
+            
+            form {
+                padding: 25px 20px; /* ลดระยะห่างขอบในฟอร์มลงเล็กน้อย */
+            }
+
+            label {
+                font-size: 14px; /* ปรับขนาดป้ายคำถามให้รับกับหน้าจอ */
+            }
+
+            input[type="text"] {
+                font-size: 14px;
+                padding: 11px 11px 11px 40px; /* ปรับช่องกรอกข้อมูลให้พอดีนิ้วกด */
+            }
+            
+            .summary-card {
+                padding: 12px;
+                font-size: 13px;
+            }
+            
+            .summary-label {
+                width: 90px; /* ปรับสัดส่วนสรุปผลใน Modal */
+            }
         }
 
         /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes scaleIn {
-            from { transform: scale(0); }
-            to { transform: scale(1); }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
     </style>
 </head>
 <body>
@@ -299,7 +265,7 @@
     <div class="container">
         <div class="header-banner">
             <h1>แบบตอบรับเข้าร่วมการอบรมเชิงปฏิบัติการ<br>ระบบติดตามการเข้าทำงานประจำวัน</h1>
-            <div style="margin-top: 10px;">
+            <div style="margin-top: 10px; text-align: center;">
                 <span class="info-badge"><i class="fa-regular fa-calendar"></i> วันศุกร์ ที่ 3 กรกฎาคม 2569</span>
                 <span class="info-badge"><i class="fa-regular fa-clock"></i> เวลา 09.00 น.</span>
                 <span class="info-badge"><i class="fa-solid fa-location-dot"></i> ห้องประชุมโรงเรียนกำแพงวิทยา</span>
@@ -311,7 +277,7 @@
                 <label for="schoolName">1. ชื่อโรงเรียน</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-school"></i>
-                    <input type="text" id="schoolName" name="schoolName" placeholder="กรุณาระบุชื่อโรงเรียน" required>
+                    <input type="text" id="schoolName" name="schoolName" required>
                 </div>
             </div>
 
@@ -319,7 +285,7 @@
                 <label for="computerTeacher">2. ชื่อ - สกุลครูคอมพิวเตอร์</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-user-tie"></i>
-                    <input type="text" id="computerTeacher" name="computerTeacher" placeholder="นาย / นาง / นางสาว" required>
+                    <input type="text" id="computerTeacher" name="computerTeacher" required>
                 </div>
             </div>
 
@@ -327,7 +293,7 @@
                 <label for="timeTeacher">3. ชื่อ-สกุลครูที่ทำหน้าที่ลงเวลาปฏิบัติงาน</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-user-clock"></i>
-                    <input type="text" id="timeTeacher" name="timeTeacher" placeholder="นาย / นาง / นางสาว" required>
+                    <input type="text" id="timeTeacher" name="timeTeacher" required>
                 </div>
             </div>
 
@@ -361,7 +327,6 @@
     </div>
 
     <script>
-        // แทนที่ URL ตรงนี้ด้วย Web App URL จาก Google Apps Script ของคุณ
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwjA8fyy7Fi5bCNA6EqqcQCPSxSCVjzCXt-Zh7HF0mee3mBpq0eGGciyO53StrraqpRvg/exec';
 
         const form = document.getElementById('registrationForm');
