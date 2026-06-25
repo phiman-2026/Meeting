@@ -35,7 +35,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 15px; /* ลดลงเล็กน้อยเพื่อให้เหลือพื้นที่บนมือถือ */
+            padding: 15px; 
         }
 
         .container {
@@ -55,7 +55,7 @@
             background-size: cover;
             background-position: center;
             color: white;
-            padding: 35px 25px;
+            padding: 35px 20px;
             text-align: center;
             position: relative;
         }
@@ -63,26 +63,40 @@
         .header-banner h1 {
             font-size: 22px;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             line-height: 1.4;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* กล่องครอบเพื่อให้เนื้อหาป้ายอยู่ตรงกลาง */
+        .badge-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
         }
 
         .info-badge {
             background: rgba(255, 255, 255, 0.15);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 12px;
+            padding: 6px 16px;
             border-radius: 20px;
             font-size: 13px;
-            display: inline-block;
-            margin: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 340px; /* จำกัดความกว้างให้เท่าๆ กันเพื่อความสวยงาม */
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
         }
 
         .info-badge i {
-            margin-right: 5px;
+            margin-right: 8px;
             color: #e0f2fe;
+            width: 16px;
+            text-align: center;
         }
 
         form {
@@ -212,37 +226,36 @@
         }
 
         /* 📱 ------------------------------------------------ */
-        /* ส่วนที่ปรับปรุง: แก้ไขให้แสดงผลสวยงามบนจอมือถือขนาดเล็ก */
+        /* ปรับปรุงการแสดงผลเพื่อรองรับหน้าจอมือถือเล็กแบบสมบูรณ์ */
         /* --------------------------------------------------- */
         @media (max-width: 480px) {
             .header-banner {
-                padding: 25px 15px; /* ลด Padding บนล่าง */
+                padding: 25px 15px; 
             }
             
             .header-banner h1 {
-                font-size: 17px; /* ลดขนาดฟอนต์หัวข้อลง */
-                margin-bottom: 8px;
+                font-size: 16px; /* ลดขนาดให้อยู่ในแถวสวยๆ */
+                line-height: 1.5;
+                margin-bottom: 12px;
             }
 
             .info-badge {
-                padding: 4px 10px; /* ลดขนาดกรอบ Badge ข้อความ */
-                font-size: 11px;    /* ลดขนาดตัวหนังสือใน Badge */
-                margin: 2px;
-                display: block;    /* บังคับให้การ์ดข้อความขึ้นบรรทัดใหม่สไตล์ลิสต์ */
-                text-align: left;
+                padding: 5px 12px; 
+                font-size: 11.5px;   
+                max-width: 100%; /* แผ่เต็มกรอบที่จำกัดไว้บนมือถือ */
             }
             
             form {
-                padding: 25px 20px; /* ลดระยะห่างขอบในฟอร์มลงเล็กน้อย */
+                padding: 25px 20px; 
             }
 
             label {
-                font-size: 14px; /* ปรับขนาดป้ายคำถามให้รับกับหน้าจอ */
+                font-size: 14px; 
             }
 
             input[type="text"] {
                 font-size: 14px;
-                padding: 11px 11px 11px 40px; /* ปรับช่องกรอกข้อมูลให้พอดีนิ้วกด */
+                padding: 11px 11px 11px 40px; 
             }
             
             .summary-card {
@@ -251,7 +264,7 @@
             }
             
             .summary-label {
-                width: 90px; /* ปรับสัดส่วนสรุปผลใน Modal */
+                width: 90px; 
             }
         }
 
@@ -265,7 +278,8 @@
     <div class="container">
         <div class="header-banner">
             <h1>แบบตอบรับเข้าร่วมการอบรมเชิงปฏิบัติการ<br>ระบบติดตามการเข้าทำงานประจำวัน</h1>
-            <div style="margin-top: 10px; text-align: center;">
+            
+            <div class="badge-container">
                 <span class="info-badge"><i class="fa-regular fa-calendar"></i> วันศุกร์ ที่ 3 กรกฎาคม 2569</span>
                 <span class="info-badge"><i class="fa-regular fa-clock"></i> เวลา 09.00 น.</span>
                 <span class="info-badge"><i class="fa-solid fa-location-dot"></i> ห้องประชุมโรงเรียนกำแพงวิทยา</span>
