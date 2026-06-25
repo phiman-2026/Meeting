@@ -68,7 +68,6 @@
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
-        /* กล่องครอบเพื่อให้เนื้อหาป้ายอยู่ตรงกลาง */
         .badge-container {
             display: flex;
             flex-direction: column;
@@ -87,7 +86,7 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            max-width: 340px; /* จำกัดความกว้างให้เท่าๆ กันเพื่อความสวยงาม */
+            max-width: 340px; 
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
         }
@@ -177,7 +176,7 @@
             transform: none;
         }
 
-        /* --- Modal --- */
+        /* --- Modal Popup --- */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -192,41 +191,66 @@
         .modal-overlay.active { opacity: 1; visibility: visible; }
 
         .modal-box {
-            background-color: white; width: 90%; max-width: 480px;
-            border-radius: 20px; padding: 35px; text-align: center;
+            background-color: white; 
+            width: 92%; 
+            max-width: 500px; /* เพิ่มพื้นที่ความกว้างสูงสุดเล็กน้อย */
+            border-radius: 20px; 
+            padding: 30px 24px; 
+            text-align: center;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-            transform: scale(0.8); transition: all 0.3s ease;
+            transform: scale(0.8); 
+            transition: all 0.3s ease;
         }
 
         .modal-overlay.active .modal-box { transform: scale(1); }
 
         .success-icon-wrapper {
-            width: 75px; height: 75px; background-color: rgba(2, 132, 199, 0.1);
+            width: 70px; height: 70px; background-color: rgba(2, 132, 199, 0.1);
             color: var(--primary-color); border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
-            font-size: 38px; margin: 0 auto 20px;
+            font-size: 34px; margin: 0 auto 15px;
             animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
+        /* ส่วนสถิติข้อมูลในการ์ดสรุปผล */
         .summary-card {
-            background-color: #f0f9ff; border: 1px solid #e0f2fe;
-            border-radius: 12px; padding: 18px; text-align: left;
-            margin-bottom: 25px; font-size: 14px;
+            background-color: #f0f9ff; 
+            border: 1px solid #e0f2fe;
+            border-radius: 12px; 
+            padding: 16px; 
+            text-align: left;
+            margin-bottom: 25px; 
+            font-size: 14.5px;
         }
 
-        .summary-item { margin-bottom: 10px; display: flex; }
+        .summary-item { 
+            margin-bottom: 12px; 
+            display: flex; 
+            align-items: flex-start;
+        }
+        
         .summary-item:last-child { margin-bottom: 0; }
-        .summary-label { font-weight: 600; color: #555; width: 110px; flex-shrink: 0; }
-        .summary-value { color: var(--text-main); }
+        
+        .summary-label { 
+            font-weight: 600; 
+            color: #0369a1; 
+            width: 115px; 
+            flex-shrink: 0; 
+        }
+        
+        .summary-value { 
+            color: var(--text-main); 
+            word-break: break-word;
+        }
 
         .btn-close {
-            width: 100%; padding: 12px; background-color: #0f172a; color: white;
+            width: 100%; padding: 13px; background-color: #0f172a; color: white;
             border: none; border-radius: 10px; font-size: 15px; font-weight: 500;
             cursor: pointer; transition: all 0.2s;
         }
 
         /* 📱 ------------------------------------------------ */
-        /* ปรับปรุงการแสดงผลเพื่อรองรับหน้าจอมือถือเล็กแบบสมบูรณ์ */
+        /* การตั้งค่า Responsive หน้าจอมือถือ */
         /* --------------------------------------------------- */
         @media (max-width: 480px) {
             .header-banner {
@@ -234,7 +258,7 @@
             }
             
             .header-banner h1 {
-                font-size: 16px; /* ลดขนาดให้อยู่ในแถวสวยๆ */
+                font-size: 16px; 
                 line-height: 1.5;
                 margin-bottom: 12px;
             }
@@ -242,7 +266,7 @@
             .info-badge {
                 padding: 5px 12px; 
                 font-size: 11.5px;   
-                max-width: 100%; /* แผ่เต็มกรอบที่จำกัดไว้บนมือถือ */
+                max-width: 100%; 
             }
             
             form {
@@ -258,13 +282,26 @@
                 padding: 11px 11px 11px 40px; 
             }
             
-            .summary-card {
-                padding: 12px;
-                font-size: 13px;
+            /* ปรับแต่งรายละเอียด Modal สรุปผลบนจอมือถือ เพื่อแก้การตัดคำ */
+            .summary-item {
+                flex-direction: column; /* เปลี่ยนจากเรียงซ้ายขวา เป็น เรียงบนลงล่าง บนมือถือ */
+                gap: 2px;
             }
             
             .summary-label {
-                width: 90px; 
+                width: 100%; /* ให้หัวข้อกว้างเต็มเพื่อผลักค่าตัวแปรลงมาแถวใหม่ */
+                font-size: 13px;
+            }
+            
+            .summary-value {
+                font-size: 15px;
+                font-weight: 500;
+                padding-left: 4px;
+                color: #1e293b;
+            }
+            
+            .summary-card {
+                padding: 14px;
             }
         }
 
@@ -278,7 +315,6 @@
     <div class="container">
         <div class="header-banner">
             <h1>แบบตอบรับเข้าร่วมการอบรมเชิงปฏิบัติการ<br>ระบบติดตามการเข้าทำงานประจำวัน</h1>
-            
             <div class="badge-container">
                 <span class="info-badge"><i class="fa-regular fa-calendar"></i> วันศุกร์ ที่ 3 กรกฎาคม 2569</span>
                 <span class="info-badge"><i class="fa-regular fa-clock"></i> เวลา 09.00 น.</span>
@@ -326,13 +362,16 @@
             
             <div class="summary-card">
                 <div class="summary-item">
-                    <span class="summary-label">โรงเรียน:</span> <span id="resSchool" class="summary-value"></span>
+                    <span class="summary-label">โรงเรียน :</span> 
+                    <span id="resSchool" class="summary-value"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">ครูคอมพิวเตอร์:</span> <span id="resComp" class="summary-value"></span>
+                    <span class="summary-label">ครูคอมพิวเตอร์ :</span> 
+                    <span id="resComp" class="summary-value"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">ครูลงเวลา:</span> <span id="resTime" class="summary-value"></span>
+                    <span class="summary-label">ครูลงเวลา :</span> 
+                    <span id="resTime" class="summary-value"></span>
                 </div>
             </div>
 
