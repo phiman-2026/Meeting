@@ -11,14 +11,16 @@
     
     <style>
         :root {
-            --primary-color: #4f46e5;
-            --primary-hover: #4338ca;
-            --bg-color: #f8fafc;
+            /* เปลี่ยนชุดสีเป็นโทนสีฟ้าแบบทันสมัย */
+            --primary-color: #0284c7;       /* สีฟ้าหลัก (Sky Blue) */
+            --primary-hover: #0369a1;       /* สีฟ้าเข้มตอนเอาเมาส์ชี้ */
+            --bg-color: #f0fdf4;            /* พื้นหลังภายนอกปรับเป็นฟ้าอมเขียวพาสเทลจางๆ หรือสีนุ่มนวล */
+            --bg-body: #f0f9ff;             /* สีพื้นหลังเว็บหลัก */
             --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border-color: #cbd5e1;
-            --success-color: #10b981;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #bae6fd;        /* ขอบเส้นสีฟ้าอ่อน */
+            --success-color: #0ea5e9;
         }
 
         * {
@@ -29,7 +31,7 @@
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-body);
             color: var(--text-main);
             display: flex;
             justify-content: center;
@@ -43,53 +45,64 @@
             width: 100%;
             max-width: 600px;
             border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.1), 0 8px 15px -6px rgba(2, 132, 199, 0.05);
             overflow: hidden;
             animation: fadeIn 0.5s ease-out;
         }
 
+        /* ส่วนหัวข้อแบนเนอร์แบบใส่รูปภาพพื้นหลังจางๆ */
         .header-banner {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            /* ใส่รูปภาพพื้นหลังเกี่ยวกับ Technology/Network จาก Unsplash แบบแต่งสีฟ้าทับจางๆ */
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(3, 105, 161, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
             color: white;
-            padding: 30px 25px;
+            padding: 35px 25px;
             text-align: center;
             position: relative;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05);
         }
 
         .header-banner h1 {
             font-size: 22px;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             line-height: 1.4;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
         .info-badge {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 13px;
             display: inline-block;
             margin: 4px;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
 
         .info-badge i {
             margin-right: 5px;
+            color: #e0f2fe;
         }
 
         form {
-            padding: 30px 25px;
+            padding: 35px 30px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         label {
             display: block;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 8px;
-            color: var(--text-main);
+            color: #0369a1; /* ปรับสีหัวข้อคำถามเป็นสีฟ้าเข้ม */
             font-size: 15px;
         }
 
@@ -104,24 +117,29 @@
             transform: translateY(-50%);
             color: var(--text-muted);
             font-size: 16px;
+            transition: color 0.3s ease;
         }
 
         input[type="text"] {
             width: 100%;
             padding: 12px 12px 12px 45px;
             border: 1.5px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 15px;
             color: var(--text-main);
             transition: all 0.3s ease;
-            background-color: #fafafa;
+            background-color: #f0f9ff; /* สีพื้นหลังกล่องกรอกข้อมูลเป็นฟ้าจางๆ */
         }
 
         input[type="text"]:focus {
             outline: none;
             border-color: var(--primary-color);
             background-color: #fff;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+        
+        input[type="text"]:focus + i {
+            color: var(--primary-color);
         }
 
         button[type="submit"] {
@@ -130,7 +148,7 @@
             background-color: var(--primary-color);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
@@ -139,21 +157,24 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
         }
 
         button[type="submit"]:hover {
             background-color: var(--primary-hover);
             transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.3);
         }
 
         button[type="submit"]:disabled {
             background-color: var(--text-muted);
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
-        /* --- Beautiful Modal Styling --- */
+        /* --- Modal แจ้งเตือนสไตล์สีฟ้า --- */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -161,7 +182,8 @@
             width: 100%;
             height: 100%;
             background-color: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -180,10 +202,10 @@
             background-color: white;
             width: 90%;
             max-width: 480px;
-            border-radius: 16px;
-            padding: 30px;
+            border-radius: 20px;
+            padding: 35px;
             text-align: center;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
             transform: scale(0.8);
             transition: all 0.3s ease;
         }
@@ -193,15 +215,15 @@
         }
 
         .success-icon-wrapper {
-            width: 70px;
-            height: 70px;
-            background-color: rgba(16, 185, 129, 0.1);
-            color: var(--success-color);
+            width: 75px;
+            height: 75px;
+            background-color: rgba(2, 132, 199, 0.1);
+            color: var(--primary-color);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 35px;
+            font-size: 38px;
             margin: 0 auto 20px;
             animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -213,17 +235,19 @@
         }
 
         .summary-card {
-            background-color: #f1f5f9;
-            border-radius: 10px;
-            padding: 15px;
+            background-color: #f0f9ff;
+            border: 1px solid #e0f2fe;
+            border-radius: 12px;
+            padding: 18px;
             text-align: left;
             margin-bottom: 25px;
             font-size: 14px;
         }
 
         .summary-item {
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             line-height: 1.5;
+            display: flex;
         }
 
         .summary-item:last-child {
@@ -232,31 +256,36 @@
 
         .summary-label {
             font-weight: 600;
-            color: var(--text-muted);
-            display: inline-block;
-            width: 140px;
+            color: #555;
+            width: 130px;
+            flex-shrink: 0;
+        }
+        
+        .summary-value {
+            color: var(--text-main);
         }
 
         .btn-close {
             width: 100%;
             padding: 12px;
-            background-color: var(--text-main);
+            background-color: #0f172a;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 15px;
             font-weight: 500;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: all 0.2s;
         }
 
         .btn-close:hover {
-            background-color: #0f172a;
+            background-color: #1e293b;
+            transform: translateY(-1px);
         }
 
         /* Animations */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes scaleIn {
@@ -317,13 +346,13 @@
             
             <div class="summary-card">
                 <div class="summary-item">
-                    <span class="summary-label">โรงเรียน:</span> <span id="resSchool"></span>
+                    <span class="summary-label">โรงเรียน:</span> <span id="resSchool" class="summary-value"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">ครูคอมพิวเตอร์:</span> <span id="resComp"></span>
+                    <span class="summary-label">ครูคอมพิวเตอร์:</span> <span id="resComp" class="summary-value"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">ครูลงเวลา:</span> <span id="resTime"></span>
+                    <span class="summary-label">ครูลงเวลา:</span> <span id="resTime" class="summary-value"></span>
                 </div>
             </div>
 
@@ -332,7 +361,7 @@
     </div>
 
     <script>
-        // แทนที่ URL ตรงนี้ด้วย Web App URL จาก Google Apps Script
+        // แทนที่ URL ตรงนี้ด้วย Web App URL จาก Google Apps Script ของคุณ
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwjA8fyy7Fi5bCNA6EqqcQCPSxSCVjzCXt-Zh7HF0mee3mBpq0eGGciyO53StrraqpRvg/exec';
 
         const form = document.getElementById('registrationForm');
@@ -341,13 +370,11 @@
         const closeModalBtn = document.getElementById('closeModalBtn');
 
         form.addEventListener('submit', function(e) {
-            e.preventDefault(); // ป้องกันการรีเฟรชหน้าจอตัวฟอร์มเดิม
+            e.preventDefault(); 
             
-            // เปลี่ยนสถานะปุ่มในขณะที่กำลังส่ง
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งข้อมูล...';
 
-            // ดึงข้อมูลจากฟอร์ม
             const formData = new FormData(form);
             const keyValuePairs = [];
             for (let pair of formData.entries()) {
@@ -355,7 +382,6 @@
             }
             const formDataString = keyValuePairs.join("&");
 
-            // ยิง Request ไปยัง Google Apps Script หลังบ้าน
             fetch(WEB_APP_URL, {
                 method: "POST",
                 headers: {
@@ -366,15 +392,11 @@
             .then(response => response.json())
             .then(data => {
                 if(data.result === "success") {
-                    // นำข้อมูลฟอร์มไปแสดงใน Modal แจ้งเตือน
                     document.getElementById('resSchool').innerText = document.getElementById('schoolName').value;
                     document.getElementById('resComp').innerText = document.getElementById('computerTeacher').value;
                     document.getElementById('resTime').innerText = document.getElementById('timeTeacher').value;
 
-                    // เปิดแสดงหน้าต่าง Modal
                     modal.classList.add('active');
-                    
-                    // เคลียร์ค่าทั้งหมดในฟอร์มตามที่ต้องการ
                     form.reset();
                 } else {
                     alert("เกิดข้อผิดพลาดจากระบบหลังบ้าน กรุณาลองใหม่อีกครั้ง");
@@ -385,13 +407,11 @@
                 alert("ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต");
             })
             .finally(() => {
-                // คืนค่ารูปแบบของปุ่มให้กลับมาปกติ
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งแบบตอบรับ';
             });
         });
 
-        // เหตุการณ์กดปิดหน้าต่าง Modal
         closeModalBtn.addEventListener('click', function() {
             modal.classList.remove('active');
         });
