@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบตอบรับเข้าร่วมการอบรมเชิงปฏิบัติการ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'K2D', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-banner h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .info-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-block;
+            margin: 4px;
+            backdrop-filter: blur(4px);
+        }
+
+        .info-badge i {
+            margin-right: 5px;
+        }
+
+        form {
+            padding: 30px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button[type="submit"]:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* --- Beautiful Modal Styling --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background-color: white;
+            width: 90%;
+            max-width: 480px;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .success-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-box h2 {
+            font-size: 22px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .summary-card {
+            background-color: #f1f5f9;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .summary-item {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            display: inline-block;
+            width: 140px;
+        }
+
+        .btn-close {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-close:hover {
+            background-color: #0f172a;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-banner">
+            <h1>แบบตอบรับเข้าร่วมการอบรมเชิงปฏิบัติการ<br>ระบบติดตามการเข้าทำงานประจำวัน</h1>
+            <div style="margin-top: 10px;">
+                <span class="info-badge"><i class="fa-regular fa-calendar"></i> วันศุกร์ ที่ 3 กรกฎาคม 2569</span>
+                <span class="info-badge"><i class="fa-regular fa-clock"></i> เวลา 09.00 น.</span>
+                <span class="info-badge"><i class="fa-solid fa-location-dot"></i> ห้องประชุมโรงเรียนกำแพงวิทยา</span>
+            </div>
+        </div>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="schoolName">1. ชื่อโรงเรียน</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-school"></i>
+                    <input type="text" id="schoolName" name="schoolName" placeholder="กรุณาระบุชื่อโรงเรียน" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="computerTeacher">2. ชื่อ - สกุลครูคอมพิวเตอร์</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <input type="text" id="computerTeacher" name="computerTeacher" placeholder="นาย / นาง / นางสาว" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="timeTeacher">3. ชื่อ-สกุลครูที่ทำหน้าที่ลงเวลาปฏิบัติงาน</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-clock"></i>
+                    <input type="text" id="timeTeacher" name="timeTeacher" placeholder="นาย / นาง / นางสาว" required>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <i class="fa-solid fa-paper-plane"></i> ส่งแบบตอบรับ
+            </button>
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-box">
+            <div class="success-icon-wrapper">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>ส่งแบบตอบรับสำเร็จ!</h2>
+            
+            <div class="summary-card">
+                <div class="summary-item">
+                    <span class="summary-label">โรงเรียน:</span> <span id="resSchool"></span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">ครูคอมพิวเตอร์:</span> <span id="resComp"></span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">ครูลงเวลา:</span> <span id="resTime"></span>
+                </div>
+            </div>
+
+            <button class="btn-close" id="closeModalBtn">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <script>
+        // แทนที่ URL ตรงนี้ด้วย Web App URL จาก Google Apps Script
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwjA8fyy7Fi5bCNA6EqqcQCPSxSCVjzCXt-Zh7HF0mee3mBpq0eGGciyO53StrraqpRvg/exec';
+
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const modal = document.getElementById('successModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // ป้องกันการรีเฟรชหน้าจอตัวฟอร์มเดิม
+            
+            // เปลี่ยนสถานะปุ่มในขณะที่กำลังส่ง
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งข้อมูล...';
+
+            // ดึงข้อมูลจากฟอร์ม
+            const formData = new FormData(form);
+            const keyValuePairs = [];
+            for (let pair of formData.entries()) {
+                keyValuePairs.push(encodeURIComponent(pair[0]) + "=" + encodeURIComponent(pair[1]));
+            }
+            const formDataString = keyValuePairs.join("&");
+
+            // ยิง Request ไปยัง Google Apps Script หลังบ้าน
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formDataString
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.result === "success") {
+                    // นำข้อมูลฟอร์มไปแสดงใน Modal แจ้งเตือน
+                    document.getElementById('resSchool').innerText = document.getElementById('schoolName').value;
+                    document.getElementById('resComp').innerText = document.getElementById('computerTeacher').value;
+                    document.getElementById('resTime').innerText = document.getElementById('timeTeacher').value;
+
+                    // เปิดแสดงหน้าต่าง Modal
+                    modal.classList.add('active');
+                    
+                    // เคลียร์ค่าทั้งหมดในฟอร์มตามที่ต้องการ
+                    form.reset();
+                } else {
+                    alert("เกิดข้อผิดพลาดจากระบบหลังบ้าน กรุณาลองใหม่อีกครั้ง");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต");
+            })
+            .finally(() => {
+                // คืนค่ารูปแบบของปุ่มให้กลับมาปกติ
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ส่งแบบตอบรับ';
+            });
+        });
+
+        // เหตุการณ์กดปิดหน้าต่าง Modal
+        closeModalBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
